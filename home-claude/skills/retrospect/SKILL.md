@@ -36,7 +36,7 @@ description: 振り返り（＝スキル確認）の自動実行。スプリン�
 
 材料はこのスプリントで起きたこと:
 
-- CorrectionRecord（`~/.claude/pair-agent/corrections/`）
+- 師匠の叱責・指摘（原文。CorrectionRecord は 2026-12-15 に廃止・過去の `~/.claude/pair-agent/corrections/` は参照してよい）
 - 師匠の宣言・判断（合意ドキュメントの原文）
 - 差し戻し・⚠ AI 判断・実測で分かったこと（ジャーナル）
 
@@ -62,7 +62,7 @@ maturity は根拠で決める:
  - [{skill_id}・新規 or 更新・{maturity}] {内容の一行}  根拠: {師匠の原文 or 観測}  保存先: {場所}
 
 ■ 取り消すとき  
- - 師匠が「これは違う」と言ったら、その Skill を取り消す（削除、または maturity を下げる）。CorrectionRecord として記録する
+ - 師匠が「これは違う」と言ったら、その Skill を取り消す（削除、または maturity を下げる）。記録は書かない（叱責記録は 2026-12-15 に廃止）
 
 候補が無ければ「今回は Skill にする候補はありません」と 1 行で閉じる。
 

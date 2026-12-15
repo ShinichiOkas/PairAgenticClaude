@@ -21,7 +21,7 @@ memory: user
 ## 手順
 
 1. 現在のスプリントの合意ドキュメント（`.pair-agent/agreements/`）とジャーナル（`.pair-agent/sprints/`）を読む  
-2. このスプリントの CorrectionRecord を読む（`~/.claude/pair-agent/corrections/`）  
+2. このスプリントで師匠が叱責・指摘したことを合意ドキュメント・ジャーナルの原文から拾う（CorrectionRecord は 2026-12-15 に廃止。過去の `~/.claude/pair-agent/corrections/` は参照してよい）  
 3. ペア固有（`~/.claude/pair-agent/skills/`）とプロジェクト固有（`.pair-agent/skills/`）の Skill を検索し、重なりを調べる  
 4. Skill の候補（新規・既存の更新・昇格）を作り、**その場で登録・更新する**。師匠の原文の宣言・叱責に裏付けられた候補は confirmed、AI の観測だけの候補は forming で登録する（Skill 記録形式は `skill-learning` スキル）
 

@@ -162,7 +162,7 @@ def cmd_promote(a) -> int:
         print(f"変更なし: すでに {cur}")
         return 0
     if ti < ci and not a.demote:
-        print("ERROR: 降格には --demote（師匠の取り消し。CorrectionRecord にも残すこと）", file=sys.stderr)
+        print("ERROR: 降格には --demote（師匠の取り消し）", file=sys.stderr)
         return 2
     if ti > ci + 1 and not a.quote:
         print("ERROR: draft -> confirmed は師匠の原文 --quote があるときだけ", file=sys.stderr)

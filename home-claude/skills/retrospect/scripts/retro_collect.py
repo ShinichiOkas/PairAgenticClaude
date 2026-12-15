@@ -149,7 +149,7 @@ def render_report(items: list[dict]) -> str:
     for it in items:
         lines.append(f" - [{it['id']}・{it.get('kind', '新規')}・{it['maturity']}] {it['line']}  "
                      f"根拠: {it['evidence']}  保存先: {it['where']}")
-    lines += ["", "■ 取り消すとき", " - 師匠が「これは違う」と言ったら、その Skill を取り消す（削除、または maturity を下げる）。CorrectionRecord として記録する"]
+    lines += ["", "■ 取り消すとき", " - 師匠が「これは違う」と言ったら、その Skill を取り消す（削除、または maturity を下げる）。記録は書かない（叱責記録は 2026-12-15 に廃止）"]
     return "\n".join(lines) + "\n"
 
 

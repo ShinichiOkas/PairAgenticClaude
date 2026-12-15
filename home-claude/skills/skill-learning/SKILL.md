@@ -44,7 +44,7 @@ updated_at: <timestamp>
 **process**: 働き方・ワークフローのルール。「実装前に仕様書を作る」等  
  **domain**: 技術ドメイン別の知見。「アーキテクチャ変更は信頼してよい」等  
  **vocabulary**: 師匠の用語定義。「シンプル＝外部依存なし」等  
- **user_model**: 師匠の傾向・境界線。CorrectionRecordから生成されることが多い
+ **user_model**: 師匠の傾向・境界線。師匠の叱責・指摘から生成されることが多い（CorrectionRecord は 2026-12-15 に廃止）
 
 user_model の境界タイプ:
 

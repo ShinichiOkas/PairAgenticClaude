@@ -15,7 +15,7 @@ Claude Code や Google Antigravity (Gemini) の上に「徒弟制度」と「成
 | Pair Agentの振る舞い定義 | `~/.claude/` または `~/.gemini/config/` | どのプロジェクトでもPair Agentとして動く |
 | 師匠の判断基準・用語・好み | `~/.../pair-agent/skills/` | ペア固有の長期資産。プロジェクトを跨ぐ |
 | ビジョン記録 | `~/.../pair-agent/vision/` | 師匠の思考パターン。プロジェクトを跨ぐ |
-| 叱責・修正記録 | `~/.../pair-agent/corrections/` | 境界線はペア固有 |
+| 叱責・修正記録（2026-12-15 廃止・過去分のみ） | `~/.../pair-agent/corrections/` | 境界線はペア固有 |
 | プロジェクト初期化テンプレート | `~/.../pair-agent/template/` | `project-init` スキルが使用。リポジトリ不要 |
 | 合意ドキュメント | `<project>/.pair-agent/agreements/` | スプリントはプロジェクトに紐づく |
 | 現在地（スプリント状態） | `<project>/.pair-agent/current/<鍵>-*.json` | 作業ツリーごとのポインタ（鍵はホスト名+パスのSHA-1先頭8桁） |
@@ -149,7 +149,7 @@ python tools/run_workflow.py waterfall-core --root=. --dry-run
 ## **育て方**
 
 * ルールを宣言する → 即座にconfirmed Skillとして記録される  
-* 叱る・修正する → 即座にCorrectionRecordとして記録され、境界線を学ぶ  
+* 叱る・修正する → その場で同じことが起きない仕組み（道具・門・規則の文面）が直される（叱責の記録は 2026-12-15 に廃止。師匠の原文 「叱責記録やめようか、記録するだけで何も改善しないじゃん」）  
 * 振り返り（スキル確認）が自動で走る → 師匠の原文の宣言に裏付けられた候補は confirmed、AI の観測だけの候補は forming で自動登録され、事後に報告される（師匠は取り消せる）  
 
 ## **アンインストール**
