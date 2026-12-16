@@ -1,0 +1,43 @@
+# install が配布先から外す物（1 行に 1 つ）。claude: は ~/.claude、gemini: は ~/.gemini から見た場所。
+# 外した物は ~/.claude/backups/pair-agent/<日時>/ に残る。
+claude:rules/pair-agent-core.md
+claude:rules/dogfood-first.md
+claude:rules/goal-autonomous-completion.md
+claude:rules/gui-first.md
+claude:rules/real-time-is-the-scarcest-resource.md
+claude:rules/request-ledger.md
+claude:agents/deliberation.md
+claude:agents/retrospective.md
+claude:agents/skill-executor.md
+claude:skills/agreement-document
+claude:skills/correction-record
+claude:skills/project-init
+claude:skills/project-start-empty
+claude:skills/project-start-existing
+claude:skills/retrospect
+claude:skills/skill-learning
+claude:skills/skill-survey
+claude:skills/slice-size-management
+claude:skills/sprint-lifecycle
+claude:skills/subagent-cost-management
+claude:skills/vision-record
+claude:skills/vocabulary-capture
+# 全体の規則は ~/.gemini/GEMINI.md だけに置く（IDE 版は config/GEMINI.md を読まない。両方に置くと App と CLI が二重に読む）
+gemini:config/GEMINI.md
+gemini:config/rules/pair-agent-core.md
+gemini:config/agents/deliberation.md
+gemini:config/agents/retrospective.md
+gemini:config/agents/skill-executor.md
+gemini:config/skills/agreement-document
+gemini:config/skills/correction-record
+gemini:config/skills/project-init
+gemini:config/skills/project-start-empty
+gemini:config/skills/project-start-existing
+gemini:config/skills/retrospect
+gemini:config/skills/skill-learning
+gemini:config/skills/skill-survey
+gemini:config/skills/slice-size-management
+gemini:config/skills/sprint-lifecycle
+gemini:config/skills/subagent-cost-management
+gemini:config/skills/vision-record
+gemini:config/skills/vocabulary-capture

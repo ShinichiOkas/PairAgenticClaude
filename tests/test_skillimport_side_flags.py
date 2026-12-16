@@ -13,7 +13,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 BAT = ROOT / "skillimport.bat"
-SKILL = ROOT / "home-claude" / "skills" / "skill-survey" / "SKILL.md"
+SKILL = ROOT / "retired" / "home-claude" / "skills" / "skill-survey" / "SKILL.md"
 
 
 def bat_text():

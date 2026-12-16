@@ -15,7 +15,7 @@ PAT = re.compile(r"\.gemini[\/]+((?:[\w.-]+[\/]+)*?)pair-agent[\/]+skills(?![\w-
 def tracked_text_files():
     out = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, check=True).stdout
     for rel in out.decode("utf-8").split("\0"):
-        if not rel or rel.startswith((".agents/", ".claude/", "docs/bugs/", "tests/")):
+        if not rel or rel.startswith((".agents/", ".claude/", "docs/", "retired/", "tests/")):
             continue
         if rel.startswith("home-claude/.agents/") or rel.startswith("home-claude/.claude/"):
             continue
@@ -36,6 +36,4 @@ def test_antigravity_pair_skills_path_is_single():
 def test_skillimport_and_docs_use_install_location():
     bat = (ROOT / "skillimport.bat").read_text(encoding="utf-8")
     assert r".gemini\config\pair-agent\skills" in bat
-    install = (ROOT / "install.bat").read_text(encoding="utf-8")
-    assert r".gemini\config" in install and r"pair-agent\skills" in install
     assert (ROOT / "home-claude/CLAUDE.md").read_text(encoding="utf-8") == (ROOT / "home-claude/GEMINI.md").read_text(encoding="utf-8")

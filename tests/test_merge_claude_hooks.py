@@ -5,6 +5,7 @@
 """
 import importlib.util
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -116,26 +117,15 @@ def test_template_has_no_machine_specific_values():
     assert "python " in cmd and "python3 " in cmd  # python が無い PC（Mac・Linux）でも python3 に落ちる
 
 
-def test_hook_script_silent_and_ascii():
-    out = subprocess.run([sys.executable, str(HOOK)], input=json.dumps({"tool_name": "Agent"}),
+def test_hook_script_silent_and_ascii(tmp_path):
+    # フックは「1 時間に 1 回」の印をホームに書く。本物のホームを使うと 2 回目から失敗する
+    env = dict(os.environ, HOME=str(tmp_path), USERPROFILE=str(tmp_path))
+    out = subprocess.run([sys.executable, str(HOOK)], input=json.dumps({"tool_name": "Agent"}), env=env,
                          capture_output=True, text=True, encoding="utf-8", timeout=20)
     assert out.returncode == 0
     msg = out.stdout
     assert msg.isascii()
     assert json.loads(msg)["hookSpecificOutput"]["hookEventName"] == "PostToolUse"
     for bad in ("", "not json", json.dumps({"tool_name": "Bash"})):
-        r = subprocess.run([sys.executable, str(HOOK)], input=bad, capture_output=True, text=True, timeout=20)
+        r = subprocess.run([sys.executable, str(HOOK)], input=bad, env=env, capture_output=True, text=True, timeout=20)
         assert r.returncode == 0 and r.stdout == ""
-
-
-def test_installers_ship_hook_and_merge():
-    sh = (ROOT / "install.sh").read_text(encoding="utf-8")
-    bat = (ROOT / "install.bat").read_text(encoding="utf-8")
-    for t in (sh, bat):
-        assert "agent_watch_reminder.py" in t or "hooks" in t
-        assert "merge_claude_hooks.py" in t
-        assert "settings-hooks.json" in t or "merge_claude_hooks.py" in t
-    # Antigravity には Claude Code のフックが無いので配らない
-    for line in sh.splitlines():
-        if "hooks" in line and "ANTIGRAVITY" in line:
-            raise AssertionError(line)

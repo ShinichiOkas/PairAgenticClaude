@@ -10,7 +10,7 @@ import pytest
 
 sys.dont_write_bytecode = True
 REPO = Path(__file__).resolve().parents[2]
-ROOT = REPO / "home-claude" / "skills"
+ROOT = REPO / "retired" / "home-claude" / "skills"
 
 
 def load(skill, name):

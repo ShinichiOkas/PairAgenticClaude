@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 sys.dont_write_bytecode = True
-ROOT = Path(__file__).resolve().parents[2] / "home-claude" / "skills"
+ROOT = Path(__file__).resolve().parents[2] / "retired" / "home-claude" / "skills"
 
 
 def load(skill, name):
