@@ -45,7 +45,7 @@
 ## 8. git と環境
 - 作業とコミットの前に pull。小さくコミットし、区切りごとに push する。
 - ブランチは残さない。作ってよいのは、離席時の仕事に 1 本、在籍時はサブエージェントごとに 1 本。終わったら直ちに main へマージし、ブランチを消す。
-- 公開リポジトリへの push・force push は先に確認する。
+- 公開リポジトリへの push と、すべての force push は先に確認する。nem.win・HarnessAsApp・AutoAIConsole への通常の push は確認しなくてよい。
 - 環境はリポジトリの `install.bat` で作り、その venv を使う。システムの python で代用しない。無ければ先に作る。
 - スクリプトは PowerShell。`install.bat` や exe の配置を書くときは `~/.claude/pair-agent/reference/install.md` を読む。
 
